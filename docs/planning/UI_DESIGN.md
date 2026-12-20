@@ -25,7 +25,7 @@
 | HF-06 | [Approval](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=8-225) | 계획 및 실행 조건 승인 |
 | HF-07 | [Runs](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=8-335) | 실행 진행·부분 실패·복구 확인 |
 | HF-08 | [Connections & Settings](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=8-441) | 연동 조건 및 설정 확인 |
-| HF-09 | [Explore](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=9-2) | 공유 구성 및 워크플로우 탐색 |
+| HF-09 | [Explore](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=9-2) | P0 공개 에이전트 카탈로그 검색·비교, 등록 진입 |
 
 ## 디자인 시스템 기초
 - 어두운 배경(#101114 계열), 절제된 인디고 강조색, 상태별 색 구분.
@@ -42,7 +42,7 @@
 
 ## 다음 게이트
 1. 재사용 컴포넌트 및 주요 빈 상태·오류·로딩·권한·반응형 시안 보강.
-2. Present 실제 클릭 및 핵심 사용자 과업 검증(현재 자동화 파악, 업무 중복 확인, 협업 계획 이해, 승인 및 실패 복구).
+2. Present 실제 클릭 및 핵심 사용자 과업 검증(현재 자동화 파악, 사용자가 지도에서 업무 중복을 직접 확인(P1 자동 중복 후보 탐지 제외), 협업 계획 이해, 승인 및 실패 복구).
 3. 외부 사용자 검증과 별도의 연동 PoC 결과를 PRD에 반영. UI 시안만으로 구현/배포 착수 승인하지 않는다.
 
 ## v0.2 — 재사용 컴포넌트 및 상태 화면 보강 (2026-12-20)
