@@ -1,7 +1,7 @@
 # JuHall — 데이터 사전 v0.1
 
 - 기준: [DATA_MODEL.md](DATA_MODEL.md), [schema.dbml](schema.dbml). 필드 타입·필수 여부·키를 DBML에서 동일 구조로 생성한 조회용 산출물. 별도 정본이 아님.
-- UUID는 불변 ID, timestamptz는 UTC 저장/사용자 지역 표시, digest는 정규화 기준을 따르는 비교용 값, revision/version_no/epoch는 양수 증가. nullable은 실제 의미 있는 미확인/미설정/미해당에만 사용. 숫자·지원 상태·상태 전이·삭제·접근 규칙은 DATA_MODEL.md의 DM-01~17 참조.
+- UUID는 불변 ID, timestamptz는 UTC 저장/사용자 지역 표시, digest는 정규화 기준을 따르는 비교용 값, revision/version_no/epoch는 양수 증가. nullable은 실제 의미 있는 미확인/미설정/미해당에만 사용. 숫자·지원 상태·상태 전이·삭제·접근 규칙은 DATA_MODEL.md의 DM-01~18 참조.
 - *_ref는 저장된 비밀값이 아니라 참조 또는 공급자 식별자. payload_ref/input_payload_ref는 같은 workspace의 암호화 본문 FK. *_snapshot은 승인 시 고정(민감값 최소화), detail_redacted는 민감 필드 제외 사건 메타데이터. 실제 DB는 미생성.
 - 29 테이블 / 323 필드 / 78 관계. 복합 FK/UNIQUE의 개별 컬럼 자체가 단독으로 UNIQUE인 것은 아님.
 
@@ -307,7 +307,7 @@ P0 개인 소유권; 다인 협업 권한은 제외
 | `approved_by` | uuid | Y | FK → memberships.user_id |
 | `request_key` | text | Y | UNIQUE 구성(복합 가능) |
 | `scope_digest` | text | Y | 아래 도메인 규칙 참조 |
-| `policy_snapshot` | jsonb | Y | 아래 도메인 규칙 참조 |
+| `policy_snapshot` | jsonb | Y | DM-09: 승인 당시 workflow_title 포함, 불변 |
 | `approved_at` | timestamptz | Y | 아래 도메인 규칙 참조 |
 | `expires_at` | timestamptz | Y | 아래 도메인 규칙 참조 |
 | `revoked_at` | timestamptz | N | 아래 도메인 규칙 참조 |
