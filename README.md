@@ -20,6 +20,8 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 | [데이터 모델/ERD v0.1](docs/planning/DATA_MODEL.md) | 29개 테이블 및 상태·승인·실행 무결성, 검증 16개 |
 | [DBML v0.1](docs/planning/schema.dbml) | 323개 필드·78개 FK 설계, 복합키 및 인덱스 |
 | [데이터 사전](docs/planning/DATA_DICTIONARY.md) | 전체 필드 타입·필수 여부·키 연결 |
+| [API 명세 v0.1](docs/planning/API_SPEC.md) | 54개 동작, 오류·멱등성·승인 및 실행 계약, 22개 검증 계획 |
+| [OpenAPI v0.1](docs/planning/openapi.json) | 37개 경로·81개 schema, 요청/응답·인증·예시 |
 | [프로젝트 재개 카드](docs/planning/STATUS.md) | 현재 단계, 미확인 항목, 다음 행동 |
 
 ## 현재 상태
@@ -32,6 +34,7 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 - 기술 PoC 계획 작성 및 공식 근거 재확인(실험 14개 미수행, 제품 구현 미착수)
 - 기술 아키텍처 잠정 설계: React/TypeScript/Vite, Go, PostgreSQL, 워크플로우 영속 큐; Supabase 및 Render 후보. 실제 연동·인프라·비용 미검증.
 - ERD/DBML/데이터 사전 작성, 구조 검수 오류 0. DBML 전용 파서·DB 생성·데이터 검증 16개 미실행.
+- API/OpenAPI 설계 작성 및 JSON Schema/참조/예시 검수 오류 0. 전용 OpenAPI 전체 validator·API 서버 테스트·실제 외부 연동 미실행.
 - 외부 사용자 수요 및 실제 에이전트 간 협업 미검증
 - 제품 구현 및 배포 미착수
 
