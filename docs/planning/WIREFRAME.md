@@ -1,7 +1,7 @@
-# JuHall — Lo-fi 화면 설계 명세 v0.1
+# JuHall — Lo-fi 화면 설계 명세 v0.2
 
 - 기준: [IA](IA.md), [User Flow](USER_FLOW.md), [PRD](PRD.md), [프로젝트 운영 지침](PROJECT_GUIDELINES.md)
-- 작성: 2026-12-20 KST. P0 범위만. **설계 후보이며 Figma 파일·레이어·실제 클릭 미검증.**
+- 작성: 2026-12-20 KST. P0 범위만. **Figma Lo-fi 15개 프레임 및 네이티브 연결 구현. 구조·연결 데이터 검수 완료, 실제 클릭·사용성 미검증.**
 - 목적: 실제 연결이 없어도 사용자가 업무의 배치와 담당자를 볼 수 있고, 실제 실행 가능성이 있는 협업만 명시적으로 승인하도록 한다.
 
 ## 1. 공통 골격 및 배치
@@ -44,10 +44,38 @@
 | 검사 | 기준 | 현재 |
 |---|---|---|
 | 추적성 | P0 FR-01~10, UF-01~08 및 IA-00~16을 화면 후보/상태에 연결 | 문서 설계 |
-| Auto Layout | 관련 그룹/카드/버튼/열/목록의 TRBL padding, gap, direction, W/H 속성 확인 | 미검증 |
-| 레이아웃 | 1440, 1024, 390 및 긴 한국어 문구 실제 프레임 확인. 전환 폭 앞뒤도 검사 | 미검증 |
-| 프로토타입 | 정상·예외 클릭 연결 및 복귀, 비활성 승인, 닫기 동작 | 미검증 |
+| Auto Layout | 관련 그룹/카드/버튼/열/목록의 TRBL padding, gap, direction, W/H 속성 확인 | 실제 프레임 내부 304/304 Auto Layout 확인 |
+| 레이아웃 | 1440, 1024, 390 및 긴 한국어 문구 실제 프레임 확인. 전환 폭 앞뒤도 검사 | 1440/1024/390 별도 시안 구조 검사, 핵심 화면 렌더 확인; 실제 동적 리사이즈/경계 전환 미검증 |
+| 프로토타입 | 정상·예외 클릭 연결 및 복귀, 비활성 승인, 닫기 동작 | 117개 클릭 이동 설정·대상 readback 확인. 실제 Present 클릭/키보드 미검증 |
 | 사용자 검증 | 업무 담당 파악, 자동화 기록과 실행 구분, 승인 범위 이해, 미확인 복구 과업 | 미수행 |
 | 연동 | 실제 에이전트 호출/수신/전달/권한 검증 | PoC 전 |
 
-Figma 파일 링크와 실제 생성 Frame ID, 레이어 검수 결과는 제작 후 이 문서에 추가한다. 화면 후보 및 배치는 가역적인 설계자 제안이며 공식 기능 또는 실제 제품 동작이 아니다.
+아래에 Figma 파일 링크와 실제 생성 Frame ID 및 검수 결과를 기록한다. 화면 후보 및 배치는 가역적인 설계자 제안이며 공식 기능 또는 실제 제품 동작이 아니다.
+
+## 6. Figma 산출물 및 실제 검수 (2026-12-20 KST)
+- [JuHall — P0 Lo-fi Wireframes](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn) (개인 팀)
+- 전체 15개: 기본 12개, My Hall 1024·390 대체 2개, 재조회 결과 모의 1개.
+- 화면 내부 Frame 304개 모두 Auto Layout; 부모 경계 초과 0건(좌표/크기 검사). 1440 핵심 Canvas·승인·미확인·재조회 및 좁은 화면 2개 렌더 검토. 실제 리사이즈 및 모든 화면의 시각 검수는 별도.
+- 117개 네이티브 ON_CLICK → NAVIGATE_TO 연결 확인, 의도된 동일 화면 제외. 실제 Present 클릭·폼 입력·키보드 동작·사용성 검증 미수행. 좁은 화면의 이동은 데스크톱 모의 화면과 연결되며 전체 모바일 프로토타입 아님.
+- 기존 JuHall 라이브러리 없음; 회색조 로컬 Auto Layout, Pretendard 미확인으로 Noto Sans KR 사용(임시). 화면은 정적 예시이며 실행/승인/등록 등 외부 기능·제품 구현 없음. 실제 데이터 및 사용자 정의 입력 연동 미검증.
+- 단일 Mock 경로 및 대표 예외로 제한. 조회 실패·명시 실패/부분 완료·승인 후 변경·실제 취소 등 독립 상태 시안 및 등록/비교 상세 액션 설계는 이후 보강.
+
+| 프레임 | Figma |
+|---|---|
+| WF-01 · My Hall · 시작 | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=2-2) |
+| WF-02 · My Agents | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=2-31) |
+| WF-03 · Explore | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=2-91) |
+| WF-04 · Connections | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=2-145) |
+| WF-05 · Automations | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=2-195) |
+| WF-06 · My Hall | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=2-252) |
+| WF-07 · 계획 검토 및 승인 | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-2) |
+| WF-08 · Runs | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-52) |
+| WF-09 · Run 상세 · 정상 예시 | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-94) |
+| WF-10 · Run 상세 · 미확인 예시 | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-143) |
+| WF-11 · Workflow Library | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-194) |
+| WF-12 · Settings | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-234) |
+| WF-06N · My Hall / 1024 | [1024×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-281) |
+| WF-06M · My Hall / 390 | [390×844](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-315) |
+| WF-10R · 재조회 결과 (모의) | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-454) |
+
+판정: Lo-fi 구조/연결 명세 **조건부**. 다음 한 가지는 Figma 실제 Present 정상/예외 클릭 및 미검증 상태의 상세 설계 검토, 이후 상세 UI·PoC.
