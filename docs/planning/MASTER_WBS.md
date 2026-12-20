@@ -18,7 +18,7 @@
 | [USER_FLOW.md](USER_FLOW.md) | `3cd9241a4b16b5721ea16847a3121f8cd04a8abd` |
 | [UI_DESIGN.md](UI_DESIGN.md) | `f05a364b78fa830d482abf2928192e994feea55f` |
 | [TECHNICAL_POC.md](TECHNICAL_POC.md) | `c20a0d3f58e03b073265a8625884ef99909fb8fc` |
-| [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) | `ff857c704ed7cc1f16a88580db68d869c663a481` |
+| [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) | `cc52f9b3da3f4555df7dbca9a42f5d62ab82a093` |
 | [DATA_MODEL.md](DATA_MODEL.md) | `ba1b4d5884b77d0d041e6bebdf9e5c32940c65bd` |
 | [schema.dbml](schema.dbml) | `10c04407a57128b8933925205df1820ffc6fead9` |
 | [API_SPEC.md](API_SPEC.md) | `8e5112dc60c44d74fd0d1e9a62b6da4978c3d4dd` |
@@ -28,6 +28,7 @@
 | [WIREFRAME.md](WIREFRAME.md) | `cdfd9cf0065e3098a8caa74bfc7f59bf43492f97` |
 | [PLANNING_QA.md](PLANNING_QA.md) | `2d85d009620b99572dea14c5918a9d680ac088dc` |
 | [HANDOFF.md](HANDOFF.md) | `4ee0180bb9b954499303a38035aac330fb36bf6b` |
+| [ADR-001_TECH_STACK.md](ADR-001_TECH_STACK.md) | `0d96c5381e2a31835bf6af738aa505cbb5e121ee` |
 | [Figma Hi-fi](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=6-2) · [검증용 시작 화면](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=14-51) | UI_DESIGN v0.3 기록: 2435071261374795278; 이번 WBS에서 실제 Figma 재접속/클릭 검증은 아님 |
 
 ## 2. 작업 범위 및 진행 단위
@@ -72,7 +73,7 @@ flowchart TD
 ```
 
 ### 실행 Wave (기간 약속이 아닌 조건 중심)
-- Wave 0: PL-01~03, UX-01~02의 독립 설계 검수. PL-01 문서 검수 및 PL-02 인수인계 완료; 다음 행동 PL-03 기술 결정안. UX 접근 장애는 진단→대안(로컬 앱 실사용 클릭, 사용자 별도 검증)으로 전환하고 Present 미검증을 유지. PL-02는 미검증 가설·조건을 명시해 기획 인계 가능.
+- Wave 0: PL-01~03, UX-01~02의 독립 설계 검수. PL-01 문서 검수, PL-02 인수인계 및 PL-03 기술 결정안 완료; 다음 행동 PL-04 G-DEV Founder 명시 승인 요청. UX 접근 장애는 진단→대안(로컬 앱 실사용 클릭, 사용자 별도 검증)으로 전환하고 Present 미검증을 유지. PL-02는 미검증 가설·조건을 명시해 기획 인계 가능.
 - Wave 1: G-DEV 이후 F 기반과 catalog/registry 최소 기능. UX 실제 모집과 G-POC는 별도 허용 조건에서만 병행. 모델 이용료·신규 서비스 구매는 자동 승인 아님.
 - Wave 2: R/W 단계로 ‘내 에이전트·자동화 등록→My Hall→계획·승인’ 정상/오류 확인. W-07 실제 모델 검증은 별도 예산 승인; 그 전 fake LLM 결과는 명확히 mock.
 - Wave 3: E 모의 실행 엔진·수동 보조 전달·결과 상태. 외부 adapter는 OFF, 수동을 자동 성공으로 집계하지 않음. P 단계가 통과하면 A 별도 진행, 실패하면 경로를 보류/PRD 변경 제안. 이미 확보된 독립 관리/실행 안전성 테스트를 반복하지 않는다.
@@ -96,7 +97,7 @@ flowchart TD
 
 ## 4. WBS 작업 목록
 
-상태 규칙: NOT_STARTED(미착수), WAIT_GATE(승인/조건 필요), READY(해당 선행 및 허용 범위 해소), IN_PROGRESS, REVIEW, PASS(수용 증거 만족), FAIL, BLOCKED(사유와 다음 한 가지 기록), DEFERRED(범위 제외 변경 승인). PL-02 이후 현재 상태는 NOT_STARTED 45, WAIT_GATE 7, READY 1(PL-03), PASS 2(PL-01 문서 검수, PL-02 기획 인수인계). 문서 자체 완료와 구분. UI의 각 실행 후보·테스트 여부도 각각 분리한다.
+상태 규칙: NOT_STARTED(미착수), WAIT_GATE(승인/조건 필요), READY(해당 선행 및 허용 범위 해소), IN_PROGRESS, REVIEW, PASS(수용 증거 만족), FAIL, BLOCKED(사유와 다음 한 가지 기록), DEFERRED(범위 제외 변경 승인). PL-03 이후 현재 상태는 NOT_STARTED 45, WAIT_GATE 7(PL-04 포함), READY 0, PASS 3(PL-01 문서 검수, PL-02 기획 인수인계, PL-03 기술 결정안 작성). 문서 자체 완료와 구분. UI의 각 실행 후보·테스트 여부도 각각 분리한다.
 
 ### PL — 기획 마감 및 착수 결정 (4개)
 
@@ -104,7 +105,7 @@ flowchart TD
 |---|---|---|---|---|---|---|---|
 | PL-01 | 통합 기획 QA | Reviewer | — | FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10 | 요구-IA-Flow-Figma-DB-API-WBS 대조 기록 | P0 ID·상태·승인·API 경계·테스트 추적, 실제 HF-09는 P0 카탈로그, 문서의 오래된 P1 설명 교정. 미검증·결함은 [PLANNING_QA.md](PLANNING_QA.md)에 기록 | PASS |
 | PL-02 | 개발 인수인계 패키지 | PM | PL-01 | 공통/검증 | [HANDOFF.md](HANDOFF.md) + 확인한 기준 커밋·단계별 시작 지시 | 정본 링크/커밋, 역할·작업 ID·수용 기준·권한/비용 범위·미확인 근거 포함; 코드/배포 지시는 별도 | PASS |
-| PL-03 | 스택·인프라·의존성 결정안 | Architect | PL-01 | 공통/검증 | ADR(기술 결정), 용량/가격/권한/버전/라이선스 후보 | Go+React+Postgres 기준 대안 비교; Auth issuer, DB 연결·RLS, 암호화 키, LLM 예산·지역/비용 검토. 계정 생성·결제 없이 결정안 제출 | READY |
+| PL-03 | 스택·인프라·의존성 결정안 | Architect | PL-01 | 공통/검증 | [ADR-001_TECH_STACK.md](ADR-001_TECH_STACK.md), 용량/가격/권한/버전/라이선스 후보 | Go+React+Postgres 기준 대안 비교; Auth issuer, DB 연결·RLS, 암호화 키, LLM 예산·지역/비용 검토. 계정 생성·결제 없이 결정안 제출 | PASS |
 | PL-04 | 개발 착수 승인 G-DEV | Founder | PL-02, PL-03 | 공통/검증 | 승인 기록(대상 slice·예산·금지범위) | 서면 명시 승인으로만 독립 P0 개발 시작. UX/PoC 미검증 인정, 실제 provider 연동·외부 호출·구독·배포 제외 | WAIT_GATE |
 
 ### UX — 디자인·사용자 가설 검증 (4개)
@@ -281,4 +282,4 @@ flowchart TD
 - OpenAPI operationId 54/54 주 담당 정확히 1개씩, DBML table 29/29 주 담당 정확히 1개씩, P0 FR-01~10 전체 매핑.
 - 데이터 16 + API 22 + PoC 14 + UX 11 = 63개 기준을 기존 원문 ID와 대응, 독립 Q 그룹에도 전체 매핑. 이 수는 설계된 검증 기준의 개수이지 실제 통과 테스트 수가 아님.
 - 위 구조 검사 오류 0건. 실제 제품 migration/test, 사용자 연구, PoC, 배포 미수행. 단계별 시간/실제 인력/권한·비용 미확정이므로 기간 추정 및 인원 배정 유보.
-- 다음 한 가지: **PL-03 기술 스택·인프라·의존성 결정안**. PL-01 검수 결과는 [PLANNING_QA.md](PLANNING_QA.md), PL-02 인수인계는 [HANDOFF.md](HANDOFF.md). 실제 개발은 G-DEV 승인 전 진행하지 않음.
+- 다음 한 가지: **PL-04 G-DEV 개발 착수 승인(F 01부터 로컬 독립 구현, 신규 지출 $0 권고; Founder 명시 승인 전 미착수)**. PL-03 기술 결정안은 [ADR-001](ADR-001_TECH_STACK.md). PL-01 검수 결과는 [PLANNING_QA.md](PLANNING_QA.md), PL-02 인수인계는 [HANDOFF.md](HANDOFF.md). 실제 개발은 G-DEV 승인 전 진행하지 않음.
