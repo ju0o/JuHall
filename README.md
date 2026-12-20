@@ -19,7 +19,7 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 ## 현재 상태
 
 - Founder 인터뷰 및 제품 방향 정립
-- 기획·지침·IA·User Flow 기준선 수립, [Lo-fi Figma](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn) 15개 프레임 및 117개 프로토타입 이동 구조 검수 (실제 클릭 미검증)
+- 기획·지침·IA·User Flow 기준선 수립, [Lo-fi Figma](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn) 24개 프레임 및 190개 프로토타입 이동 구조 검수 (실제 클릭 미검증)
 - 외부 사용자 수요 및 실제 에이전트 간 협업 미검증
 - 제품 구현 및 배포 미착수
 
