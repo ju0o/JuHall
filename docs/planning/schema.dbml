@@ -1,0 +1,659 @@
+// JuHall P0 logical schema v0.1 — design only; not a migration.
+// Supplementary CHECK / partial unique / RLS / transaction rules: DATA_MODEL.md
+Project juhall {
+  database_type: 'PostgreSQL'
+  Note: 'Design baseline candidate. No database has been provisioned.'
+}
+
+Table users {
+  Note: '인증 제공자 subject와 매핑되는 앱 프로필; 비밀번호 저장 안 함'
+  id uuid [not null]
+  auth_subject text [not null]
+  display_name text
+  created_at timestamptz [not null]
+  deleted_at timestamptz
+  indexes {
+    id [pk]
+    auth_subject [unique]
+  }
+}
+
+Table workspaces {
+  Note: '개인 공간; 기본 비공개'
+  id uuid [not null]
+  name text [not null]
+  created_at timestamptz [not null]
+  archived_at timestamptz
+  indexes {
+    id [pk]
+  }
+}
+
+Table memberships {
+  Note: 'P0 개인 소유권; 다인 협업 권한은 제외'
+  workspace_id uuid [not null]
+  user_id uuid [not null]
+  role text [not null]
+  created_at timestamptz [not null]
+  revoked_at timestamptz
+  indexes {
+    (workspace_id, user_id) [pk]
+    (user_id, revoked_at)
+  }
+}
+
+Table agent_products {
+  Note: '공개 카탈로그; 사용자 개인 인스턴스와 분리'
+  id uuid [not null]
+  slug text [not null]
+  name text [not null]
+  vendor_name text [not null]
+  official_url text
+  description text
+  published_at timestamptz
+  updated_at timestamptz [not null]
+  archived_at timestamptz
+  indexes {
+    id [pk]
+    slug [unique]
+  }
+}
+
+Table capabilities {
+  Note: '공식 서비스의 역량 단위'
+  id uuid [not null]
+  product_id uuid [not null]
+  code text [not null]
+  label text [not null]
+  description text
+  updated_at timestamptz [not null]
+  indexes {
+    id [pk]
+    (product_id, code) [unique]
+    (product_id, id) [unique]
+  }
+}
+
+Table catalog_evidence {
+  Note: '공식 출처별 관찰값: pricing/region/platform/function/automation/API/MCP/A2A/webhook 등'
+  id uuid [not null]
+  product_id uuid [not null]
+  capability_id uuid
+  claim_key text [not null]
+  claim_value jsonb
+  support_state text [not null]
+  source_url text
+  source_type text [not null]
+  checked_at timestamptz [not null]
+  region_code text
+  plan_label text
+  supersedes_id uuid
+  indexes {
+    id [pk]
+    (product_id, id) [unique]
+    (product_id, claim_key, checked_at)
+  }
+}
+
+Table agent_instances {
+  Note: '사용자가 등록한 동일 서비스의 여러 역할 또는 사용자 정의 agent'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  product_id uuid
+  name text [not null]
+  role_description text
+  notes text
+  map_x "double precision"
+  map_y "double precision"
+  revision int [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  archived_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+  }
+}
+
+Table connections {
+  Note: '연동 계정·채널의 현재 epoch 및 상태; 비밀값 제외'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  agent_instance_id uuid [not null]
+  adapter_key text [not null]
+  account_ref text [not null]
+  status text [not null]
+  current_epoch int [not null]
+  checked_at timestamptz
+  revoked_at timestamptz
+  created_at timestamptz [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, id, agent_instance_id) [unique]
+    (workspace_id, agent_instance_id)
+  }
+}
+
+Table connection_epochs {
+  Note: '변경 불가 연결 설정 버전; 목적지 및 인증의 실제 값은 vault 참조'
+  workspace_id uuid [not null]
+  connection_id uuid [not null]
+  epoch int [not null]
+  destination_ref text
+  destination_digest text
+  channel_config jsonb [not null]
+  created_at timestamptz [not null]
+  retired_at timestamptz
+  indexes {
+    (workspace_id, connection_id, epoch) [pk]
+  }
+}
+
+Table credential_refs {
+  Note: '연결 세대별 credential 목적·vault 참조만 보관'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  connection_id uuid [not null]
+  epoch int [not null]
+  purpose text [not null]
+  vault_ref text [not null]
+  created_at timestamptz [not null]
+  revoked_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, connection_id, epoch, purpose) [unique]
+  }
+}
+
+Table connection_capabilities {
+  Note: '연결 세대별 실제 관찰 지원 등급; unknown은 false와 다름'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  connection_id uuid [not null]
+  epoch int [not null]
+  capability_id uuid
+  action_key text [not null]
+  outbound_channel text
+  inbound_channel text
+  verification_level int
+  verification_state text [not null]
+  supports_idempotency text [not null]
+  supports_poll text [not null]
+  supports_cancel text [not null]
+  evidence_ref text
+  verified_at timestamptz
+  expires_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, connection_id, epoch, action_key) [unique]
+    (workspace_id, connection_id, epoch)
+  }
+}
+
+Table task_records {
+  Note: '기존 업무 기록; 실행 Task와 다른 객체'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  agent_instance_id uuid
+  title text [not null]
+  description text
+  record_status text [not null]
+  source_type text [not null]
+  source_ref text
+  observed_at timestamptz
+  map_x "double precision"
+  map_y "double precision"
+  revision int [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  archived_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, agent_instance_id)
+  }
+}
+
+Table automation_records {
+  Note: '외부 자동화 기록; JuHall scheduler가 아님'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  agent_instance_id uuid
+  task_record_id uuid
+  title text [not null]
+  description text
+  trigger_type text [not null]
+  schedule_text text
+  timezone text
+  record_status text [not null]
+  external_state text [not null]
+  source_type text [not null]
+  source_ref text
+  observed_at timestamptz
+  map_x "double precision"
+  map_y "double precision"
+  revision int [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  archived_at timestamptz
+  workflow_id uuid
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, agent_instance_id)
+  }
+}
+
+Table workflows {
+  Note: '재사용 구성의 식별자; 최신 revision은 버전 번호로 조회'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  title text [not null]
+  created_by uuid [not null]
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  archived_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+  }
+}
+
+Table plan_requests {
+  Note: '목표 기반 AI 제안의 요청/오류/사용량; 결과 초안 선택은 별도'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  workflow_id uuid [not null]
+  requested_by uuid [not null]
+  request_key text [not null]
+  goal text [not null]
+  status text [not null]
+  model_ref text
+  input_digest text [not null]
+  draft_payload jsonb
+  error_code text
+  input_tokens int
+  output_tokens int
+  created_at timestamptz [not null]
+  finished_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, request_key) [unique]
+    (workspace_id, workflow_id, id) [unique]
+  }
+}
+
+Table workflow_versions {
+  Note: '저장할 때마다 새로운 불변 설계 버전'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  workflow_id uuid [not null]
+  version_no int [not null]
+  plan_request_id uuid
+  origin text [not null]
+  goal text [not null]
+  content_digest text [not null]
+  created_by uuid [not null]
+  created_at timestamptz [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, workflow_id, version_no) [unique]
+    (workspace_id, workflow_id, id) [unique]
+  }
+}
+
+Table step_definitions {
+  Note: '버전 내 업무·담당·I/O 계약; 미할당 초안 허용'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  version_id uuid [not null]
+  position int [not null]
+  task_record_id uuid
+  agent_instance_id uuid
+  title text [not null]
+  instruction text [not null]
+  action_key text
+  delivery_mode text [not null]
+  input_schema jsonb
+  output_schema jsonb
+  map_x "double precision" [not null]
+  map_y "double precision" [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, version_id, position) [unique]
+    (workspace_id, version_id, id) [unique]
+  }
+}
+
+Table step_links {
+  Note: '동일 버전 내 순차 전달 관계; 승인된 출력→입력 mapping'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  version_id uuid [not null]
+  from_step_id uuid [not null]
+  to_step_id uuid [not null]
+  input_mapping jsonb [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, version_id, from_step_id, to_step_id) [unique]
+  }
+}
+
+Table approvals {
+  Note: '단일 Run용 불변 승인 범위와 철회 메타데이터'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  version_id uuid [not null]
+  approved_by uuid [not null]
+  request_key text [not null]
+  scope_digest text [not null]
+  policy_snapshot jsonb [not null]
+  approved_at timestamptz [not null]
+  expires_at timestamptz [not null]
+  revoked_at timestamptz
+  revoke_reason text
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, request_key) [unique]
+    (workspace_id, id, version_id) [unique]
+  }
+}
+
+Table approval_steps {
+  Note: '단계별 승인된 실제 대상·연결 epoch·행위·데이터 범위'
+  workspace_id uuid [not null]
+  approval_id uuid [not null]
+  version_id uuid [not null]
+  step_id uuid [not null]
+  agent_instance_id uuid [not null]
+  connection_id uuid
+  connection_epoch int
+  mode text [not null]
+  action_key text [not null]
+  destination_digest text
+  input_digest text
+  mapping_digest text
+  scope_snapshot jsonb [not null]
+  indexes {
+    (workspace_id, approval_id, step_id) [pk]
+    (workspace_id, approval_id, version_id, step_id) [unique]
+  }
+}
+
+Table runs {
+  Note: '승인 버전의 한 실행; 요청 키 및 승인 재사용 방지'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  version_id uuid [not null]
+  approval_id uuid [not null]
+  request_key text [not null]
+  request_digest text [not null]
+  requested_by uuid [not null]
+  control_state text [not null]
+  goal_assessment text [not null]
+  created_at timestamptz [not null]
+  started_at timestamptz
+  stop_requested_at timestamptz
+  closed_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, request_key) [unique]
+    (workspace_id, approval_id) [unique]
+    (workspace_id, id, version_id, approval_id) [unique]
+    (workspace_id, created_at)
+  }
+}
+
+Table run_steps {
+  Note: '실행 단위 Task; 계획 버전 및 승인 단계에 고정'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  run_id uuid [not null]
+  version_id uuid [not null]
+  approval_id uuid [not null]
+  step_id uuid [not null]
+  control_state text [not null]
+  created_at timestamptz [not null]
+  closed_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, run_id, step_id) [unique]
+    (workspace_id, id, run_id) [unique]
+    (workspace_id, run_id)
+  }
+}
+
+Table payload_blobs {
+  Note: '실행 입력·수신·결과의 암호화된 본문; 보존 만료 시 ciphertext만 제거'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  purpose text [not null]
+  payload_digest text [not null]
+  ciphertext bytea
+  key_version text [not null]
+  created_at timestamptz [not null]
+  retain_until timestamptz [not null]
+  purged_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (retain_until, purged_at)
+  }
+}
+
+Table attempts {
+  Note: '전송 시도별 독립 상태·실제 입력 digest·연결 epoch'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  run_step_id uuid [not null]
+  attempt_no int [not null]
+  handoff_id uuid [not null]
+  connection_id uuid
+  connection_epoch int
+  input_digest text [not null]
+  input_payload_ref uuid
+  upstream_result_id uuid
+  dispatch_state text [not null]
+  external_state text [not null]
+  result_state text [not null]
+  provider_request_ref text
+  deadline_at timestamptz [not null]
+  created_at timestamptz [not null]
+  sent_at timestamptz
+  updated_at timestamptz [not null]
+  error_code text
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, run_step_id, attempt_no) [unique]
+    (workspace_id, handoff_id) [unique]
+    (workspace_id, id, connection_id, connection_epoch) [unique]
+    (workspace_id, id, run_step_id) [unique]
+    (workspace_id, connection_id, connection_epoch, provider_request_ref)
+  }
+}
+
+Table dispatch_jobs {
+  Note: 'Postgres 영속 outbox; attempt당 job 1개'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  attempt_id uuid [not null]
+  job_state text [not null]
+  available_at timestamptz [not null]
+  lease_owner text
+  lease_until timestamptz
+  lease_token uuid
+  send_started_at timestamptz
+  created_at timestamptz [not null]
+  updated_at timestamptz [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, attempt_id) [unique]
+    (job_state, available_at)
+    (job_state, lease_until)
+  }
+}
+
+Table inbound_events {
+  Note: '인증된 connection epoch에 귀속된 inbox; 미매칭/충돌 격리'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  connection_id uuid [not null]
+  connection_epoch int [not null]
+  attempt_id uuid
+  event_key text [not null]
+  provider_event_ref text
+  source_type text [not null]
+  event_type text [not null]
+  payload_digest text [not null]
+  payload_ref uuid
+  processing_state text [not null]
+  received_at timestamptz [not null]
+  processed_at timestamptz
+  error_code text
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, connection_id, connection_epoch, event_key) [unique]
+    (workspace_id, id, attempt_id) [unique]
+    (workspace_id, attempt_id)
+    (processing_state, received_at)
+  }
+}
+
+Table results {
+  Note: '시도별 결과 후보; canonical은 최초 검증 통과한 결과 한 개만'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  attempt_id uuid [not null]
+  inbound_event_id uuid
+  source_type text [not null]
+  schema_version text [not null]
+  payload_digest text [not null]
+  payload_ref uuid
+  validation_state text [not null]
+  validation_code text
+  is_canonical boolean [not null]
+  received_at timestamptz [not null]
+  validated_at timestamptz
+  purged_at timestamptz
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, attempt_id, payload_digest) [unique]
+    (workspace_id, attempt_id, is_canonical)
+  }
+}
+
+Table run_events {
+  Note: '실행 상태 변화 근거 및 사용자 확인; append-only'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  run_id uuid [not null]
+  run_step_id uuid
+  attempt_id uuid
+  inbound_event_id uuid
+  actor_type text [not null]
+  actor_user_id uuid
+  event_type text [not null]
+  state_axis text
+  from_state text
+  to_state text
+  evidence_type text [not null]
+  evidence_ref text
+  detail_redacted jsonb
+  created_at timestamptz [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, run_id, created_at)
+  }
+}
+
+Table audit_events {
+  Note: '권한·연결·승인·데이터 관리 감사 메타데이터'
+  workspace_id uuid [not null]
+  id uuid [not null]
+  actor_user_id uuid
+  actor_type text [not null]
+  action_key text [not null]
+  resource_type text [not null]
+  resource_id uuid
+  trace_id text [not null]
+  detail_redacted jsonb
+  created_at timestamptz [not null]
+  indexes {
+    (workspace_id, id) [pk]
+    (workspace_id, created_at)
+  }
+}
+
+Ref: memberships.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: memberships.user_id > users.id [delete: restrict, update: no action]
+Ref: capabilities.product_id > agent_products.id [delete: restrict, update: no action]
+Ref: catalog_evidence.product_id > agent_products.id [delete: restrict, update: no action]
+Ref: catalog_evidence.(product_id, capability_id) > capabilities.(product_id, id) [delete: restrict, update: no action]
+Ref: catalog_evidence.(product_id, supersedes_id) > catalog_evidence.(product_id, id) [delete: restrict, update: no action]
+Ref: agent_instances.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: agent_instances.product_id > agent_products.id [delete: restrict, update: no action]
+Ref: connections.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: connections.(workspace_id, agent_instance_id) > agent_instances.(workspace_id, id) [delete: restrict, update: no action]
+Ref: connection_epochs.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: connection_epochs.(workspace_id, connection_id) > connections.(workspace_id, id) [delete: restrict, update: no action]
+Ref: credential_refs.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: credential_refs.(workspace_id, connection_id, epoch) > connection_epochs.(workspace_id, connection_id, epoch) [delete: restrict, update: no action]
+Ref: connection_capabilities.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: connection_capabilities.(workspace_id, connection_id, epoch) > connection_epochs.(workspace_id, connection_id, epoch) [delete: restrict, update: no action]
+Ref: connection_capabilities.capability_id > capabilities.id [delete: restrict, update: no action]
+Ref: task_records.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: task_records.(workspace_id, agent_instance_id) > agent_instances.(workspace_id, id) [delete: restrict, update: no action]
+Ref: automation_records.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: automation_records.(workspace_id, agent_instance_id) > agent_instances.(workspace_id, id) [delete: restrict, update: no action]
+Ref: automation_records.(workspace_id, task_record_id) > task_records.(workspace_id, id) [delete: restrict, update: no action]
+Ref: workflows.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: workflows.(workspace_id, created_by) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: automation_records.(workspace_id, workflow_id) > workflows.(workspace_id, id) [delete: restrict, update: no action]
+Ref: plan_requests.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: plan_requests.(workspace_id, workflow_id) > workflows.(workspace_id, id) [delete: restrict, update: no action]
+Ref: plan_requests.(workspace_id, requested_by) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: workflow_versions.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: workflow_versions.(workspace_id, workflow_id) > workflows.(workspace_id, id) [delete: restrict, update: no action]
+Ref: workflow_versions.(workspace_id, workflow_id, plan_request_id) > plan_requests.(workspace_id, workflow_id, id) [delete: restrict, update: no action]
+Ref: workflow_versions.(workspace_id, created_by) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: step_definitions.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: step_definitions.(workspace_id, version_id) > workflow_versions.(workspace_id, id) [delete: restrict, update: no action]
+Ref: step_definitions.(workspace_id, task_record_id) > task_records.(workspace_id, id) [delete: restrict, update: no action]
+Ref: step_definitions.(workspace_id, agent_instance_id) > agent_instances.(workspace_id, id) [delete: restrict, update: no action]
+Ref: step_links.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: step_links.(workspace_id, version_id, from_step_id) > step_definitions.(workspace_id, version_id, id) [delete: restrict, update: no action]
+Ref: step_links.(workspace_id, version_id, to_step_id) > step_definitions.(workspace_id, version_id, id) [delete: restrict, update: no action]
+Ref: approvals.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: approvals.(workspace_id, version_id) > workflow_versions.(workspace_id, id) [delete: restrict, update: no action]
+Ref: approvals.(workspace_id, approved_by) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: approval_steps.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: approval_steps.(workspace_id, approval_id, version_id) > approvals.(workspace_id, id, version_id) [delete: restrict, update: no action]
+Ref: approval_steps.(workspace_id, version_id, step_id) > step_definitions.(workspace_id, version_id, id) [delete: restrict, update: no action]
+Ref: approval_steps.(workspace_id, agent_instance_id) > agent_instances.(workspace_id, id) [delete: restrict, update: no action]
+Ref: approval_steps.(workspace_id, connection_id, agent_instance_id) > connections.(workspace_id, id, agent_instance_id) [delete: restrict, update: no action]
+Ref: approval_steps.(workspace_id, connection_id, connection_epoch) > connection_epochs.(workspace_id, connection_id, epoch) [delete: restrict, update: no action]
+Ref: runs.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: runs.(workspace_id, approval_id, version_id) > approvals.(workspace_id, id, version_id) [delete: restrict, update: no action]
+Ref: runs.(workspace_id, requested_by) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: run_steps.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: run_steps.(workspace_id, run_id, version_id, approval_id) > runs.(workspace_id, id, version_id, approval_id) [delete: restrict, update: no action]
+Ref: run_steps.(workspace_id, approval_id, version_id, step_id) > approval_steps.(workspace_id, approval_id, version_id, step_id) [delete: restrict, update: no action]
+Ref: attempts.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: attempts.(workspace_id, run_step_id) > run_steps.(workspace_id, id) [delete: restrict, update: no action]
+Ref: attempts.(workspace_id, connection_id, connection_epoch) > connection_epochs.(workspace_id, connection_id, epoch) [delete: restrict, update: no action]
+Ref: dispatch_jobs.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: dispatch_jobs.(workspace_id, attempt_id) > attempts.(workspace_id, id) [delete: restrict, update: no action]
+Ref: inbound_events.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: inbound_events.(workspace_id, connection_id, connection_epoch) > connection_epochs.(workspace_id, connection_id, epoch) [delete: restrict, update: no action]
+Ref: inbound_events.(workspace_id, attempt_id, connection_id, connection_epoch) > attempts.(workspace_id, id, connection_id, connection_epoch) [delete: restrict, update: no action]
+Ref: results.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: results.(workspace_id, attempt_id) > attempts.(workspace_id, id) [delete: restrict, update: no action]
+Ref: results.(workspace_id, inbound_event_id, attempt_id) > inbound_events.(workspace_id, id, attempt_id) [delete: restrict, update: no action]
+Ref: attempts.(workspace_id, upstream_result_id) > results.(workspace_id, id) [delete: restrict, update: no action]
+Ref: run_events.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: run_events.(workspace_id, run_id) > runs.(workspace_id, id) [delete: restrict, update: no action]
+Ref: run_events.(workspace_id, run_step_id, run_id) > run_steps.(workspace_id, id, run_id) [delete: restrict, update: no action]
+Ref: run_events.(workspace_id, attempt_id, run_step_id) > attempts.(workspace_id, id, run_step_id) [delete: restrict, update: no action]
+Ref: run_events.(workspace_id, inbound_event_id, attempt_id) > inbound_events.(workspace_id, id, attempt_id) [delete: restrict, update: no action]
+Ref: run_events.(workspace_id, actor_user_id) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: audit_events.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: audit_events.(workspace_id, actor_user_id) > memberships.(workspace_id, user_id) [delete: restrict, update: no action]
+Ref: payload_blobs.workspace_id > workspaces.id [delete: restrict, update: no action]
+Ref: attempts.(workspace_id, input_payload_ref) > payload_blobs.(workspace_id, id) [delete: restrict, update: no action]
+Ref: inbound_events.(workspace_id, payload_ref) > payload_blobs.(workspace_id, id) [delete: restrict, update: no action]
+Ref: results.(workspace_id, payload_ref) > payload_blobs.(workspace_id, id) [delete: restrict, update: no action]
