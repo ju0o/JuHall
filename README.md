@@ -23,6 +23,7 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 | [API 명세 v0.1](docs/planning/API_SPEC.md) | 54개 동작, 오류·멱등성·승인 및 실행 계약, 22개 검증 계획 |
 | [OpenAPI v0.1](docs/planning/openapi.json) | 37개 경로·81개 schema, 요청/응답·인증·예시 |
 | [Master WBS v0.1](docs/planning/MASTER_WBS.md) | 55개 작업·117개 선행 관계, 역할·Gate·검증 기준 연결 |
+| [PL-01 통합 기획 QA](docs/planning/PLANNING_QA.md) | 문서 충돌 수정, 실제 Figma 읽기 검수, 구조 검증 및 미확인 목록 |
 | [프로젝트 재개 카드](docs/planning/STATUS.md) | 현재 단계, 미확인 항목, 다음 행동 |
 
 ## 현재 상태
@@ -36,7 +37,7 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 - 기술 아키텍처 잠정 설계: React/TypeScript/Vite, Go, PostgreSQL, 워크플로우 영속 큐; Supabase 및 Render 후보. 실제 연동·인프라·비용 미검증.
 - ERD/DBML/데이터 사전 작성, 구조 검수 오류 0. DBML 전용 파서·DB 생성·데이터 검증 16개 미실행.
 - API/OpenAPI 설계 작성 및 JSON Schema/참조/예시 검수 오류 0. 전용 OpenAPI 전체 validator·API 서버 테스트·실제 외부 연동 미실행.
-- Master WBS 작성: 55개 작업, 54 API·29 table·63 검증 기준 추적, 구조 검사 오류 0. 실제 작업 및 승인 미착수.
+- Master WBS 작성: 55개 작업, 54 API·29 table·63 검증 기준 추적, 구조 검사 오류 0. PL-01 문서 검수 PASS, PL-02 인계 준비. 실제 개발 및 승인 미착수.
 - 외부 사용자 수요 및 실제 에이전트 간 협업 미검증
 - 제품 구현 및 배포 미착수
 
