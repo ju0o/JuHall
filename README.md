@@ -17,6 +17,9 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 | [Hi-fi UI 설계 v0.3](docs/planning/UI_DESIGN.md) | 핵심 10개, 예외·폭별 8개 화면, 컴포넌트 6세트/39변형 및 검수 |
 | [기술 PoC 계획 v0.1](docs/planning/TECHNICAL_POC.md) | 공식 연결 근거, 두 후보 경로, 데이터·승인 계약, 14개 실험 기준 |
 | [기술 아키텍처 v0.1](docs/planning/TECHNICAL_ARCHITECTURE.md) | 잠정 스택, 모듈 경계, adapter 계약, 실행 일관성, 보안 및 비용 후보 |
+| [데이터 모델/ERD v0.1](docs/planning/DATA_MODEL.md) | 29개 테이블 및 상태·승인·실행 무결성, 검증 16개 |
+| [DBML v0.1](docs/planning/schema.dbml) | 323개 필드·78개 FK 설계, 복합키 및 인덱스 |
+| [데이터 사전](docs/planning/DATA_DICTIONARY.md) | 전체 필드 타입·필수 여부·키 연결 |
 | [프로젝트 재개 카드](docs/planning/STATUS.md) | 현재 단계, 미확인 항목, 다음 행동 |
 
 ## 현재 상태
@@ -28,6 +31,7 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 - [UX 검증용 시나리오](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=14-51): 11개 과업 시작점, Hi-fi 페이지 이동 119개 구조 검수. 실제 Present 클릭은 로딩 지연으로 미수행, 외부 사용자 검증 미수행.
 - 기술 PoC 계획 작성 및 공식 근거 재확인(실험 14개 미수행, 제품 구현 미착수)
 - 기술 아키텍처 잠정 설계: React/TypeScript/Vite, Go, PostgreSQL, 워크플로우 영속 큐; Supabase 및 Render 후보. 실제 연동·인프라·비용 미검증.
+- ERD/DBML/데이터 사전 작성, 구조 검수 오류 0. DBML 전용 파서·DB 생성·데이터 검증 16개 미실행.
 - 외부 사용자 수요 및 실제 에이전트 간 협업 미검증
 - 제품 구현 및 배포 미착수
 
