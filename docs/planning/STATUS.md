@@ -1,13 +1,13 @@
 # JuHall — 프로젝트 재개 카드
 - 프로젝트: JuHall (이전 가칭 Agent Atlas/JuCrew) / PRD v1.0
 - 확인일: 2026-12-20 KST
-- 이번 목표: IA/User Flow 기반 Lo-fi Figma 프레임 및 기본 프로토타입 작성. 구현·배포 미착수.
-- 원본: 이 디렉터리의 [PRD](PRD.md), [운영 지침](PROJECT_GUIDELINES.md), [조사 기록](RESEARCH.md), [IA v1.0](IA.md), [User Flow v1.0](USER_FLOW.md), [Lo-fi 화면 명세](WIREFRAME.md).
-- 현재 단계: Figma Lo-fi 24개 프레임 / 주요 예외 상태 보강 및 구조·링크 검수 / 실제 Present 로딩 미완료.
-- 확보: 공개 자료 조사, 경쟁 제품 조사, Founder 인터뷰 8/8, 제품 방향·명칭 확정, PRD/운영 지침 초안 및 FR-01~16 IA 위치 매핑, P0 FR-01~10 사용자 흐름 연결, Lo-fi 프레임 24개, Auto Layout 444/444, 링크 readback 190개, 부모 경계 초과 0건, 비활성 버튼 8개 연결 없음. [Figma](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn).
-- 미확인: 외부 사용자 수요, 실제 화면 클릭·사용성·에이전트 양방향 연동, 결과 수집 및 연속 실행, 국가별/계정별 가격·가용성, 브랜드 상표/도메인. 기술 스택 및 수익화 미정.
-- 다음 한 가지: Hi-fi 핵심 화면 및 디자인 시스템을 기존 Lo-fi에 대응해 설계. Present 실제 클릭은 로딩 문제 해결 시 재검증하며 사용자 검증은 별도. 기술 PoC에서 Grok Bot·dot 협업 경로를 확인한 뒤 구현 착수 판정.
+- 이번 목표: Lo-fi 보존 및 My Hall 중심 Hi-fi 핵심 화면·디자인 토큰 작성. 구현·배포 미착수.
+- 원본: [PRD](PRD.md), [운영 지침](PROJECT_GUIDELINES.md), [조사 기록](RESEARCH.md), [IA](IA.md), [User Flow](USER_FLOW.md), [Lo-fi](WIREFRAME.md), [Hi-fi UI 설계](UI_DESIGN.md).
+- 현재 단계: 핵심 Hi-fi 10개 / 디자인 토큰 기초 / 프로토타입 구조 검수 완료. [Figma](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=6-2).
+- 확보: Founder 인터뷰 8/8, 제품 방향·명칭 확정, FR-01~16 IA 매핑, P0 FR-01~10 사용자 흐름 연결. Lo-fi 24개/이동 190개 유지. Hi-fi 10개/이동 82개, 내부 프레임 481개 중 Auto Layout 479개, 경계 초과·대상 누락 0건, 변수 컬렉션 2개(각 24개).
+- 미확인: 전체 Hi-fi 예외·모바일 화면, 컴포넌트 라이브러리, 실제 Present 클릭 및 사용자 수요·사용성, 에이전트 간 양방향 연동 및 결과 수집, 국가별/계정별 가격·가용성, 브랜드 상표/도메인, 기술 스택·수익화.
+- 다음 한 가지: 디자인 시스템 컴포넌트와 주요 예외/반응형 화면을 보강하고 실제 Present 클릭 및 핵심 과업을 검증. 별도 기술 PoC에서 Grok Bot·dot 협업 경로를 확인한 뒤 구현 착수 판정.
 - 저장 위치: ju0o/JuHall, docs/planning/.
-- 변경 관리: 명칭과 방향은 Founder 확정. 초안의 세부 UI/모집 수치와 미검증 기술 사양은 잠정. 새 결정이나 실제 검증 근거가 생기면 정본 갱신. 기존 문서를 불필요하게 중복 생성하지 않음.
+- 변경 관리: 명칭과 방향은 Founder 확정. 세부 UI와 모집 수치, 미검증 기술 사양은 잠정. 새 결정이나 검증 근거로 정본 갱신.
 
 재개: "JuHall 프로젝트 이어서 진행해줘. docs/planning/STATUS.md와 PRD.md가 기준이야."
