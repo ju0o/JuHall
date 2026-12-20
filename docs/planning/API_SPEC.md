@@ -40,7 +40,7 @@ sequenceDiagram
 
 ## 2. 공통 계약
 
-- 인증: Bearer JWT. 서버는 서명/issuer/audience/exp 검증, 사용자의 active membership을 조회하여 workspace context 설정. client의 workspaceId는 locator일 뿐 권한 증거가 아님. 사용자 ID/소유권/외부 인증 근거를 body에서 받지 않음. 공개 GET catalog만 사용자 인증 불필요(health도 공개 최소 응답). 로그인 및 Auth 토큰 갱신·비밀번호 흐름은 인증 공급자 책임. 세션 bootstrap은 사용자 row lock 아래 최초 개인 공간+owner를 원자 생성; 외부 협업 workspace 권한 P2 아님, 팀 협업 범위 밖.
+- 인증: Bearer JWT. 서버는 서명/issuer/audience/exp 검증, 사용자의 active membership을 조회하여 workspace context 설정. client의 workspaceId는 locator일 뿐 권한 증거가 아님. 사용자 ID/소유권/외부 인증 근거를 body에서 받지 않음. 공개 GET catalog만 사용자 인증 불필요(health도 공개 최소 응답). 로그인 및 Auth 토큰 갱신·비밀번호 흐름은 인증 공급자 책임. 세션 bootstrap은 사용자 row lock 아래 최초 개인 공간+owner를 원자 생성; 팀·조직 단위 공동 작업공간은 P0 범위 밖.
 - 접근: 다른 workspace 또는 없는 자원은 404(존재 여부 비노출); 본인 영역에서 정책상 거부는 403. RLS 및 복합 FK 별도 적용. connection secrets/vault_ref, provider request 원문, private payload를 일반 목록/로그에 내보내지 않음. 필요한 사용자의 결과 본문 조회만 접근 감사, Cache-Control: no-store. 공개 카탈로그에는 source_url/checked_at/claim scope.
 - 성공: 단일 자원 JSON, 목록 {items,next_cursor}. 201=자원 생성 또는 동일 요청 재사용, 202=JuHall 내부 요청 접수. 외부 수락/완료 보장 아님. 오류 JSON {error:{code,message,trace_id,retryable,field_errors?}}. X-Request-Id 서버 생성; retryable은 해당 오류 복구에 따라 설정하며 외부 업무 재전송 허가가 아님.
 - Pagination: limit 1~100(기본 50), opaque next_cursor; resource scope/필터+정렬키와 무결성 검증. 일반 시간순 목록 created_at,id DESC, catalog name,id ASC, events created_at,id ASC; versions version_no DESC. cursor가 다른 scope/필터이면 400. 페이지 간 갱신으로 중복 가능하므로 UI에서 id 기준 병합, refresh로 신규 항목 재조회. 전체 map은 단일 스냅샷, 총 활성 agent/task/automation 500 노드 잠정 상한(쓰기 시 lock 검사, 기존 초과 데이터는 422/수정·정리 안내; 임의 잘림 없음).
