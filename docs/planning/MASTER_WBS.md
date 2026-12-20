@@ -13,17 +13,19 @@
 | 정본 | Blob SHA |
 |---|---|
 | [PRD.md](PRD.md) | `a11f8e31cd08e8ceb996e4378eb3487165437e6a` |
-| [PROJECT_GUIDELINES.md](PROJECT_GUIDELINES.md) | `f238a21d4f474c4555b4d8478aba444945c6b67f` |
-| [IA.md](IA.md) | `2ff73a7ed347d4caf1e01e69996c87c7e1b4d45a` |
-| [USER_FLOW.md](USER_FLOW.md) | `20bdd4b4df1b0054352de87d6cae654bb3fad6c4` |
-| [UI_DESIGN.md](UI_DESIGN.md) | `733e44134ef59bcf6aa9bb90d35c9893d62b748d` |
+| [PROJECT_GUIDELINES.md](PROJECT_GUIDELINES.md) | `e967dc1f0e001d5e286b95f03902355d3fe12deb` |
+| [IA.md](IA.md) | `91fb5e1c586f7c15654113b550953ae6f6b1f9dc` |
+| [USER_FLOW.md](USER_FLOW.md) | `3cd9241a4b16b5721ea16847a3121f8cd04a8abd` |
+| [UI_DESIGN.md](UI_DESIGN.md) | `f05a364b78fa830d482abf2928192e994feea55f` |
 | [TECHNICAL_POC.md](TECHNICAL_POC.md) | `c20a0d3f58e03b073265a8625884ef99909fb8fc` |
 | [TECHNICAL_ARCHITECTURE.md](TECHNICAL_ARCHITECTURE.md) | `ff857c704ed7cc1f16a88580db68d869c663a481` |
-| [DATA_MODEL.md](DATA_MODEL.md) | `662d0cdb3d7b5111cf9bf8e1b132970a6ece8bd6` |
+| [DATA_MODEL.md](DATA_MODEL.md) | `ba1b4d5884b77d0d041e6bebdf9e5c32940c65bd` |
 | [schema.dbml](schema.dbml) | `10c04407a57128b8933925205df1820ffc6fead9` |
-| [API_SPEC.md](API_SPEC.md) | `e18784c240c55386d06e5a86ba08a93552079f85` |
-| [openapi.json](openapi.json) | `a0871f6e48a3ee95268f842c603333d81add8680` |
-| [데이터 사전](DATA_DICTIONARY.md) · [조사](RESEARCH.md) · [Lo-fi](WIREFRAME.md) | 각각 원본 참조; 다음 PL-01에서 변경 이력 대조 |
+| [API_SPEC.md](API_SPEC.md) | `8e5112dc60c44d74fd0d1e9a62b6da4978c3d4dd` |
+| [openapi.json](openapi.json) | `52be5377da730412ac4f3cf09601f0273698f814` |
+| [DATA_DICTIONARY.md](DATA_DICTIONARY.md) | `4c8f23feb8ee0acf9b2cb103f1dadee08e8370bf` |
+| [RESEARCH.md](RESEARCH.md) | `82402ea46d8960cd3aae85c3f6bbaf3b324f4a81` |
+| [WIREFRAME.md](WIREFRAME.md) | `cdfd9cf0065e3098a8caa74bfc7f59bf43492f97` |
 | [Figma Hi-fi](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=6-2) · [검증용 시작 화면](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=14-51) | UI_DESIGN v0.3 기록: 2435071261374795278; 이번 WBS에서 실제 Figma 재접속/클릭 검증은 아님 |
 
 ## 2. 작업 범위 및 진행 단위
@@ -68,7 +70,7 @@ flowchart TD
 ```
 
 ### 실행 Wave (기간 약속이 아닌 조건 중심)
-- Wave 0: PL-01~03, UX-01~02의 독립 설계 검수. 다음 행동 PL-01. UX 접근 장애는 진단→대안(로컬 앱 실사용 클릭, 사용자 별도 검증)으로 전환하고 Present 미검증을 유지. PL-02는 미검증 가설·조건을 명시해 기획 인계 가능.
+- Wave 0: PL-01~03, UX-01~02의 독립 설계 검수. PL-01 문서 검수 완료; 다음 행동 PL-02. UX 접근 장애는 진단→대안(로컬 앱 실사용 클릭, 사용자 별도 검증)으로 전환하고 Present 미검증을 유지. PL-02는 미검증 가설·조건을 명시해 기획 인계 가능.
 - Wave 1: G-DEV 이후 F 기반과 catalog/registry 최소 기능. UX 실제 모집과 G-POC는 별도 허용 조건에서만 병행. 모델 이용료·신규 서비스 구매는 자동 승인 아님.
 - Wave 2: R/W 단계로 ‘내 에이전트·자동화 등록→My Hall→계획·승인’ 정상/오류 확인. W-07 실제 모델 검증은 별도 예산 승인; 그 전 fake LLM 결과는 명확히 mock.
 - Wave 3: E 모의 실행 엔진·수동 보조 전달·결과 상태. 외부 adapter는 OFF, 수동을 자동 성공으로 집계하지 않음. P 단계가 통과하면 A 별도 진행, 실패하면 경로를 보류/PRD 변경 제안. 이미 확보된 독립 관리/실행 안전성 테스트를 반복하지 않는다.
@@ -92,14 +94,14 @@ flowchart TD
 
 ## 4. WBS 작업 목록
 
-상태 규칙: NOT_STARTED(미착수), WAIT_GATE(승인/조건 필요), READY(해당 선행 및 허용 범위 해소), IN_PROGRESS, REVIEW, PASS(수용 증거 만족), FAIL, BLOCKED(사유와 다음 한 가지 기록), DEFERRED(범위 제외 변경 승인). 이번 초기 상태는 NOT_STARTED 48, WAIT_GATE 7; PASS 0. 문서 자체 완료와 구분. UI의 각 실행 후보·테스트 여부도 각각 분리한다.
+상태 규칙: NOT_STARTED(미착수), WAIT_GATE(승인/조건 필요), READY(해당 선행 및 허용 범위 해소), IN_PROGRESS, REVIEW, PASS(수용 증거 만족), FAIL, BLOCKED(사유와 다음 한 가지 기록), DEFERRED(범위 제외 변경 승인). PL-01 이후 현재 상태는 NOT_STARTED 46, WAIT_GATE 7, READY 1(PL-02), PASS 1(PL-01 문서 검수). 문서 자체 완료와 구분. UI의 각 실행 후보·테스트 여부도 각각 분리한다.
 
 ### PL — 기획 마감 및 착수 결정 (4개)
 
 | WBS ID | 작업 | 담당 역할 | 선행 | FR | 산출물 | 수용 기준 | 상태 |
 |---|---|---|---|---|---|---|---|
-| PL-01 | 통합 기획 QA | Reviewer | — | FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10 | 요구-IA-Flow-Figma-DB-API-WBS 대조 기록 | P0 ID·상태·승인·API 경계·테스트 추적, HF-09 P1 공유 예시와 P0 카탈로그 혼동 제거. 미검증·결함은 보류/수정 대상으로 기록 | NOT_STARTED |
-| PL-02 | 개발 인수인계 패키지 | PM | PL-01 | 공통/검증 | HANDOFF.md + HEAD 기준선·단계별 시작 지시 | 정본 링크/커밋, 역할·작업 ID·수용 기준·권한/비용 범위·미확인 근거 포함; 코드/배포 지시는 별도 | NOT_STARTED |
+| PL-01 | 통합 기획 QA | Reviewer | — | FR-01, FR-02, FR-03, FR-04, FR-05, FR-06, FR-07, FR-08, FR-09, FR-10 | 요구-IA-Flow-Figma-DB-API-WBS 대조 기록 | P0 ID·상태·승인·API 경계·테스트 추적, 실제 HF-09는 P0 카탈로그, 문서의 오래된 P1 설명 교정. 미검증·결함은 [PLANNING_QA.md](PLANNING_QA.md)에 기록 | PASS |
+| PL-02 | 개발 인수인계 패키지 | PM | PL-01 | 공통/검증 | HANDOFF.md + HEAD 기준선·단계별 시작 지시 | 정본 링크/커밋, 역할·작업 ID·수용 기준·권한/비용 범위·미확인 근거 포함; 코드/배포 지시는 별도 | READY |
 | PL-03 | 스택·인프라·의존성 결정안 | Architect | PL-01 | 공통/검증 | ADR(기술 결정), 용량/가격/권한/버전/라이선스 후보 | Go+React+Postgres 기준 대안 비교; Auth issuer, DB 연결·RLS, 암호화 키, LLM 예산·지역/비용 검토. 계정 생성·결제 없이 결정안 제출 | NOT_STARTED |
 | PL-04 | 개발 착수 승인 G-DEV | Founder | PL-02, PL-03 | 공통/검증 | 승인 기록(대상 slice·예산·금지범위) | 서면 명시 승인으로만 독립 P0 개발 시작. UX/PoC 미검증 인정, 실제 provider 연동·외부 호출·구독·배포 제외 | WAIT_GATE |
 
@@ -108,7 +110,7 @@ flowchart TD
 | WBS ID | 작업 | 담당 역할 | 선행 | FR | 산출물 | 수용 기준 | 상태 |
 |---|---|---|---|---|---|---|---|
 | UX-01 | Figma Present 실제 탐색 검수 | UX/QA | PL-01 | 공통/검증 | 클릭별 시작/대상/복구 캡처 및 재현 기록 | 11개 시나리오 실제 Present 확인; Loading 등 차단은 명시, 구조 readback으로 대체 금지 | NOT_STARTED |
-| UX-02 | 미완료 화면·접근성 보완 | Designer | UX-01 | 공통/검증 | Figma 수정 프레임 / 컴포넌트 연결 명세 | 기존 핵심 컴포넌트 적용, 예외/1024/390, 포커스·키보드·비색상 상태, HF-09 범위 교정; 발견된 결함만 수정 | NOT_STARTED |
+| UX-02 | 미완료 화면·접근성 보완 | Designer | UX-01 | 공통/검증 | Figma 수정 프레임 / 컴포넌트 연결 명세 | 기존 핵심 컴포넌트 적용, 예외/1024/390, 포커스·키보드·비색상 상태, HF-09 P0 범위 유지, HF-08 L3·승인/시작·수동 결과 표현 확인; 발견된 결함만 수정 | NOT_STARTED |
 | UX-03 | 프로토타입 사용자 테스트 | UX Researcher | UX-02 | 공통/검증 | 익명 관찰표(5명 이상 제안) | 사용자 모집/동의 별도 승인 후 A/B/C 및 G/H/I 중 2개; 핵심별 4/5 무도움 및 위험 오인 0 가설을 판정, 미달 이유 기록 | WAIT_GATE |
 | UX-04 | 문제·반복 사용 가설 검증 | UX Researcher | UX-02 | 공통/검증 | 10명 탐색/최근 사례/7일 관찰표 | PRD의 샘플 및 분모 유지; 문제 6/10·독립 지도 7/10·재방문 4/10 잠정 기준. 재방문은 배포 전이라면 가능한 프로토타입 접근 수단/후속 관찰로 별도 기록; P1 가져오기 제외 | WAIT_GATE |
 
@@ -277,4 +279,4 @@ flowchart TD
 - OpenAPI operationId 54/54 주 담당 정확히 1개씩, DBML table 29/29 주 담당 정확히 1개씩, P0 FR-01~10 전체 매핑.
 - 데이터 16 + API 22 + PoC 14 + UX 11 = 63개 기준을 기존 원문 ID와 대응, 독립 Q 그룹에도 전체 매핑. 이 수는 설계된 검증 기준의 개수이지 실제 통과 테스트 수가 아님.
 - 위 구조 검사 오류 0건. 실제 제품 migration/test, 사용자 연구, PoC, 배포 미수행. 단계별 시간/실제 인력/권한·비용 미확정이므로 기간 추정 및 인원 배정 유보.
-- 다음 한 가지: **PL-01 전체 기획 문서 정합성 검수**. 이후 PL-02 개발 에이전트 인수인계. 실제 개발은 G-DEV 승인 전 진행하지 않음.
+- 다음 한 가지: **PL-02 개발 에이전트 인수인계**. PL-01 검수 결과는 [PLANNING_QA.md](PLANNING_QA.md). 실제 개발은 G-DEV 승인 전 진행하지 않음.
