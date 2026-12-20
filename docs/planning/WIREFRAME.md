@@ -1,7 +1,7 @@
-# JuHall — Lo-fi 화면 설계 명세 v0.2
+# JuHall — Lo-fi 화면 설계 명세 v0.3
 
 - 기준: [IA](IA.md), [User Flow](USER_FLOW.md), [PRD](PRD.md), [프로젝트 운영 지침](PROJECT_GUIDELINES.md)
-- 작성: 2026-12-20 KST. P0 범위만. **Figma Lo-fi 15개 프레임 및 네이티브 연결 구현. 구조·연결 데이터 검수 완료, 실제 클릭·사용성 미검증.**
+- 작성: 2026-12-20 KST. P0 범위만. **Figma Lo-fi 24개 프레임 및 네이티브 연결 구현. 구조·연결 데이터 검수 완료, 실제 클릭·사용성 미검증.**
 - 목적: 실제 연결이 없어도 사용자가 업무의 배치와 담당자를 볼 수 있고, 실제 실행 가능성이 있는 협업만 명시적으로 승인하도록 한다.
 
 ## 1. 공통 골격 및 배치
@@ -44,9 +44,9 @@
 | 검사 | 기준 | 현재 |
 |---|---|---|
 | 추적성 | P0 FR-01~10, UF-01~08 및 IA-00~16을 화면 후보/상태에 연결 | 문서 설계 |
-| Auto Layout | 관련 그룹/카드/버튼/열/목록의 TRBL padding, gap, direction, W/H 속성 확인 | 실제 프레임 내부 304/304 Auto Layout 확인 |
+| Auto Layout | 관련 그룹/카드/버튼/열/목록의 TRBL padding, gap, direction, W/H 속성 확인 | 실제 프레임 내부 444/444 Auto Layout 확인 |
 | 레이아웃 | 1440, 1024, 390 및 긴 한국어 문구 실제 프레임 확인. 전환 폭 앞뒤도 검사 | 1440/1024/390 별도 시안 구조 검사, 핵심 화면 렌더 확인; 실제 동적 리사이즈/경계 전환 미검증 |
-| 프로토타입 | 정상·예외 클릭 연결 및 복귀, 비활성 승인, 닫기 동작 | 117개 클릭 이동 설정·대상 readback 확인. 실제 Present 클릭/키보드 미검증 |
+| 프로토타입 | 정상·예외 클릭 연결 및 복귀, 비활성 승인, 닫기 동작 | 190개 클릭 이동 설정·대상 readback 확인. 실제 Present 클릭/키보드 미검증 |
 | 사용자 검증 | 업무 담당 파악, 자동화 기록과 실행 구분, 승인 범위 이해, 미확인 복구 과업 | 미수행 |
 | 연동 | 실제 에이전트 호출/수신/전달/권한 검증 | PoC 전 |
 
@@ -78,4 +78,24 @@
 | WF-06M · My Hall / 390 | [390×844](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-315) |
 | WF-10R · 재조회 결과 (모의) | [1440×900](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=3-454) |
 
-판정: Lo-fi 구조/연결 명세 **조건부**. 다음 한 가지는 Figma 실제 Present 정상/예외 클릭 및 미검증 상태의 상세 설계 검토, 이후 상세 UI·PoC.
+위 기록은 최초 15개 프레임 시점의 근거이며 아래 신규 기록이 현재 기준이다.
+
+## 7. 예외 상태 보강 및 재검수 (2026-12-20 KST)
+총 24개 프레임(기존 15 + 9). 1440×900 데스크톱 예외 화면 추가. 기존 시안과 흐름 보존.
+| 신규 프레임 | 조건·행동 | Figma |
+|---|---|---|
+| WF-13 | 조회 실패, 기존 데이터·입력 보존, 재조회/연결 확인 | [5:2](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-2) |
+| WF-14 | 계획 생성 실패, 기존 초안 보존, 재생성/수정 | [5:31](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-31) |
+| WF-15 | v1 승인 후 v2 범위 변경, v2 실행 차단 | [5:77](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-77) |
+| WF-15A | 정확한 v2 전송 범위 검토, 실제 연결 미검증으로 실행 불가 | [5:230](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-230) |
+| WF-16 | 선행 완료·후행 명시 실패. 성공 결과 보존, 자동 재실행 차단 | [5:116](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-116) |
+| WF-17 | 추가 JuHall 전송 차단 및 외부 취소 미확인 구분 | [5:160](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-160) |
+| WF-18 | 동일 요청 ID의 외부 취소 근거가 있는 모의 예시 | [5:191](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-191) |
+| WF-19 | 전달 수락만 확인, 실행/완료 미확인 및 후속 미실행 | [5:263](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-263) |
+| WF-20 | 요청 ID 불일치 수신 결과 거부 및 자동 전달 차단 | [5:303](https://www.figma.com/design/trNxd1KczVCDm4ef62fnVn?node-id=5-303) |
+
+- 사용자 진입 경로: WF-06 → WF-13/14, WF-07 → WF-15 → WF-15A, WF-09 → WF-16/17 → WF-18, WF-08 → WF-19/20. 실제 실행을 일으키지 않는 예시 버튼.
+- 검사: 444/444 Auto Layout 내부 프레임, 경계 초과 0, 링크 190개 readback(신규 73), 누락/충돌 0건. 비활성 버튼 8개에서 상호작용 0개 확인. 대표 예외 5개 렌더 확인.
+- Present 실제 실행 확인 시도: https://www.figma.com/proto/trNxd1KczVCDm4ef62fnVn?node-id=2-2 를 열었으나 화면 로딩이 완료되지 않아 실제 클릭 테스트는 미수행. 연결 속성 확인을 실제 클릭 테스트로 간주하지 않음.
+- 남은 부분: 조회/입력 저장 오류 세부, 결과 형식/승인 범위 불일치 및 실제 Running 상태, 등록/비교 상세, 실사용·키보드·동적 반응형·실제 연동 검증. 샘플 화면에서 모의 재조회 성공은 실제 API 동작이 아님.
+- 판정: **조건부**. Lo-fi 핵심 및 주요 예외 구조·연결 검수 완료. 실제 Present 클릭은 환경 접근 시 별도로 재검증; 독립 Hi-fi 상세 화면·디자인 시스템 설계로 진행 가능. 구현 착수는 여전히 별도.
