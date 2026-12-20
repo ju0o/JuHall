@@ -13,12 +13,13 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 | [초기 조사 기록](docs/planning/RESEARCH.md) | 에이전트 생태계, 공식 출처, 경쟁 제품, 기술 근거 |
 | [IA v1.0](docs/planning/IA.md) | 화면 계층, 메뉴 구조, 요구사항 연결 및 화면 상태 |
 | [User Flow v1.0](docs/planning/USER_FLOW.md) | 사용자 여정, 업무 승인·실행·실패·복구 흐름 |
+| [Lo-fi 화면 명세](docs/planning/WIREFRAME.md) | 프레임 구성, 상태, 레이아웃, 검증 기준 (Figma 적용 전) |
 | [프로젝트 재개 카드](docs/planning/STATUS.md) | 현재 단계, 미확인 항목, 다음 행동 |
 
 ## 현재 상태
 
 - Founder 인터뷰 및 제품 방향 정립
-- 기획·지침·IA·User Flow 기준선 수립, Figma Lo-fi 설계 가능
+- 기획·지침·IA·User Flow 기준선 수립, Lo-fi 화면 명세 초안 작성 (Figma 미적용)
 - 외부 사용자 수요 및 실제 에이전트 간 협업 미검증
 - 제품 구현 및 배포 미착수
 
