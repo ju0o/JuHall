@@ -143,6 +143,8 @@ erDiagram
 | DM-16 | payload_blobs는 workspace 별 암호화 AEAD와 별도 키, digest(서버 canonical JSON/바이트 정의, 저엔트로피 데이터에는 비공개 keyed digest 검토), ciphertext/retain_until; purge 시 ciphertext 제거 및 purged_at 기록. 참조 workflow/이벤트는 남되 본문 열람 불가. 민감성 높은 payload의 복호화와 접근 감사, 원문·credential·토큰 로그 금지 | 저장 계층 + retention 작업 |
 | DM-17 | source_type manual/provider_authenticated 구분. 외부 증거 없는 수동 결과는 자동 L3/L4 집계·자동 중계 금지; 사용자에게 별도의 보조 전달 안내. result.state rejected/validated 등과 provider 실행 완료 상태 독립 | 정책 및 projection |
 
+| DM-18 | API 생성·명령 idempotency의 영속 receipt 보완. create UUID의 최초 정규화 request digest 및 original resource 참조는 동일 생성 txn의 audit_events에 남긴다. retry/reconcile/verify는 resource lock 아래 action/resource/workspace/key_digest 단위 command reservation 한 개(부분 expression unique index; reserve 이벤트에만 적용), 요청 digest 및 결과 참조 기록, 별도 append-only completion event. 외부 호출 여부 미확인 시 예약을 새 발신으로 바꾸지 않음. receipt는 활성 실행 및 최소 종료 후 24시간(잠정) 보존, 비밀값/원문 없음. 구체적인 HTTP 계약과 replay 규칙은 [API_SPEC.md](API_SPEC.md) 참조 | DB partial unique + 서비스 트랜잭션 |
+
 DBML은 복합키/인덱스/FK 설계용이며 CHECK, partial unique, deferred FK, RLS, immutable role/trigger, lock/transaction 규칙은 위 목록에서 실제 migration과 서비스 테스트로 구현한다. 일반 FK는 RESTRICT로 설계. PostgreSQL CHECK는 여러 행의 조건(DB 그래프/승인/연결 권한)을 대체하지 못하므로 서버 검증과 트랜잭션을 결합.
 
 ## 5. 상태 전이 정본 후보
@@ -216,4 +218,4 @@ D01~D16 실제 DB 및 앱 테스트 NOT_RUN. PoC T01~T14와 별도. DBML 생성 
 ## 10. 근거 및 다음 단계
 - [DBML Syntax](https://dbml.dbdiagram.io/docs/) — ERD 모델링, 복합 관계와 인덱스 구문.
 - [PostgreSQL constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) — 복합 FK와 unique/check 제약 및 삭제 관계.
-- 다음: 상세 API 계약 및 오류 코드/OpenAPI 설계. 이후 Master WBS, 구현 인계. FR-08/09 실제 연동은 PoC 이전 착수 불가; 제품 구현·배포는 여전히 미착수.
+- 상세 API 계약: [API_SPEC.md](API_SPEC.md), [openapi.json](openapi.json). API v0.1은 기존 29개 테이블/필드/FK를 변경하지 않고 DM-18 보완 제약을 추가했다. 실제 migration/보안/실행 미검증. 이후 Master WBS, 구현 인계. FR-08/09 실제 연동은 PoC 이전 착수 불가; 제품 구현·배포는 여전히 미착수.
