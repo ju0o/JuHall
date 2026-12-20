@@ -422,7 +422,7 @@
               "minLength": 1,
               "maxLength": 120
             },
-            "description": "제품명/공급자 검색"
+            "description": "공개 제품명·공급자·근거 있는 업무 역량/연결 방식 이름 또는 키 검색"
           },
           {
             "name": "ids",
@@ -7848,6 +7848,18 @@
               "manual",
               "automatic"
             ]
+          },
+          "upstream_result_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "같은 Run의 검증된 선행 결과 ID; 첫 단계 또는 연결 없음이면 null. Raw 공급자 요청 식별자 미노출."
           }
         },
         "required": [
@@ -7860,7 +7872,8 @@
           "created_at",
           "updated_at",
           "error_code",
-          "source_mode"
+          "source_mode",
+          "upstream_result_id"
         ]
       },
       "RunStep": {
@@ -7953,7 +7966,8 @@
           "workflow_title": {
             "type": "string",
             "minLength": 1,
-            "maxLength": 160
+            "maxLength": 160,
+            "description": "승인 당시 policy_snapshot의 불변 workflow 제목"
           },
           "control_state": {
             "$ref": "#/components/schemas/ControlState"
