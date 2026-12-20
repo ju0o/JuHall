@@ -11,12 +11,13 @@ JuHall은 개인이 사용하는 AI 에이전트를 등록하고 업무 및 자�
 | [PRD v1.0](docs/planning/PRD.md) | 제품 정의, Founder 결정, 기능 범위, 수용 기준 |
 | [프로젝트 운영 지침](docs/planning/PROJECT_GUIDELINES.md) | 연결 등급, 상태·승인·공유 정책, 디자인 및 검수 기준 |
 | [초기 조사 기록](docs/planning/RESEARCH.md) | 에이전트 생태계, 공식 출처, 경쟁 제품, 기술 근거 |
+| [IA v1.0](docs/planning/IA.md) | 화면 계층, 메뉴 구조, 요구사항 연결 및 화면 상태 |
 | [프로젝트 재개 카드](docs/planning/STATUS.md) | 현재 단계, 미확인 항목, 다음 행동 |
 
 ## 현재 상태
 
 - Founder 인터뷰 및 제품 방향 정립
-- 기획·지침 수립, IA 설계 착수 가능
+- 기획·지침·IA 기준선 수립, User Flow 작성 가능
 - 외부 사용자 수요 및 실제 에이전트 간 협업 미검증
 - 제품 구현 및 배포 미착수
 
