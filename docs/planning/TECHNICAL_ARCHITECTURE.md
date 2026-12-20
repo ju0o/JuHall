@@ -2,6 +2,7 @@
 
 - 기준일: 2026-12-21 KST
 - 기준: [PRD](PRD.md), [운영 지침](PROJECT_GUIDELINES.md), [기술 PoC](TECHNICAL_POC.md), [UI 설계](UI_DESIGN.md).
+- 후속 기술 스택·인프라 결정안: [ADR-001_TECH_STACK.md](ADR-001_TECH_STACK.md) (PL-03). 본 문서의 v0.1 논리 설계·계약 경계는 유지하며 기술 채택 후보/버전/운영비/보안 검증 조건은 ADR을 우선 참조. 상세 API·DB 정본은 API_SPEC/DATA_MODEL이며 실제 착수 승인과 구분한다.
 - 상태: **설계 기준선 후보 / 실제 구현·외부 호출·성능 및 보안 검증 미수행.** FR-08/09는 PoC 통과 전 실제 연동 구현 착수 보류. PRD P0 목표를 축소하거나 포기하는 결정은 아님.
 
 ## 1. 구조 결정
@@ -144,4 +145,4 @@ Workspace 범위의 복합 FK/unique 키로 다른 사용자 리소스 연결 �
 - LLM 구조화 출력 공급자 및 Go 패키지 선택은 설계 제안이며 실제 API 연동·버전 확인은 구현 전 별도 수행.
 
 ## 11. 다음
-**ERD / DBML / 데이터 사전 + 상태 전이 제약**의 상세 설계. 이후 API 명세, Master WBS, 개발 인수인계 및 PoC 실제 검증 계획을 연결. 실제 구현 착수 요청은 별도로 처리.
+ERD/DBML/데이터 사전, API 명세, Master WBS 및 인수인계 문서는 후속 작성 완료(문서 단계). 최신 기술 선택안은 [ADR-001](ADR-001_TECH_STACK.md). 실제 구현·PoC·모델 검증 및 배포는 아직 미수행이며 최신 [STATUS.md](STATUS.md)의 다음 Gate를 따른다.
